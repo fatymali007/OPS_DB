@@ -1,0 +1,50 @@
+DROP DATABASE IF EXISTS bookstore;  -- Warning: It removes all prev. progress if rerunned
+CREATE DATABASE bookstore;
+USE bookstore;
+
+CREATE TABLE Publisher (
+    publisher_id INT AUTO_INCREMENT PRIMARY KEY,
+    name         VARCHAR(50) NOT NULL UNIQUE,
+    address      VARCHAR(100) NOT NULL,
+    phone        VARCHAR(13)  NOT NULL CHECK (phone REGEXP '^[+]?[0-9]{10,13}$') -- ex:01288738939 or +201288738939
+);
+
+CREATE TABLE Book (
+    isbn             VARCHAR(13) PRIMARY KEY CHECK (isbn REGEXP '^[0-9]{13}$'), -- must be digits
+    title            VARCHAR(100) NOT NULL,
+    publication_year INT NOT NULL CHECK (publication_year BETWEEN 1000 AND 2100),
+    price            DECIMAL(6,2) NOT NULL CHECK (price > 0),
+    category ENUM('Science','Art','Religion','History','Geography') NOT NULL
+         CHECK (category IN ('Science','Art','Religion','History','Geography')), -- if xampp is non-strict mode
+    quantity         INT NOT NULL DEFAULT 0 CHECK (quantity >= 0),  -- the check is for safe inserting
+    threshold        INT NOT NULL DEFAULT 10 CHECK (threshold >= 0),
+    publisher_id     INT NOT NULL,
+
+    FOREIGN KEY (publisher_id) REFERENCES Publisher(publisher_id)
+);
+
+CREATE TABLE Author (
+    author_id INT AUTO_INCREMENT PRIMARY KEY,
+    name      VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- middle table to solve apply many to many relation, Each row is one link: "this book was written by this author"
+CREATE TABLE Book_Author (  
+    isbn      VARCHAR(13) NOT NULL,
+    author_id INT NOT NULL,
+
+    PRIMARY KEY (isbn, author_id),
+    FOREIGN KEY (isbn)      REFERENCES Book(isbn)     ON DELETE CASCADE,
+    FOREIGN KEY (author_id) REFERENCES Author(author_id)    -- no cascade here doesn't make sense!
+);
+
+-- to-do list table of "books we ordered from the publisher but haven't received yet"
+CREATE TABLE Publisher_Order (
+    order_id   INT AUTO_INCREMENT PRIMARY KEY,
+    isbn       VARCHAR(13) NOT NULL,
+    quantity   INT NOT NULL CHECK (quantity > 0),   -- the quantity we want to order not books' quantity
+    order_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status     ENUM('Pending','Confirmed') NOT NULL DEFAULT 'Pending',
+
+    FOREIGN KEY (isbn) REFERENCES Book(isbn)
+);

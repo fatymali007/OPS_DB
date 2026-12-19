@@ -6,12 +6,14 @@ These are the decisions made while building the schema. **Anyone can edit this f
 
 1. Start **Apache** and **MySQL** in XAMPP.
 2. Open phpMyAdmin, go to the **SQL** tab, paste `schema.sql`, click **Go**.
-3. Run the other `.sql` files **in numbered order**:
+3. Run the other `.sql` files **in this order**:
    - `triggers.sql` (Member A)
    - `sample_data.sql` (Member A: publishers, books, authors, publisher orders)
-   - `04_...` and up: other members' tables and sample data
+   - then every other member's files (their tables and sample data). **Name your files differently** (for example `sample_customers.sql`, `sample_sales.sql`) so nobody overwrites `sample_data.sql`.
 
-> **Warning:** `schema.sql` starts with `DROP DATABASE IF EXISTS bookstore;`. Re-running it **deletes everything**, including the triggers and other members' tables and data. After any re-run, run all the other files again, in order.
+   Full order: `schema.sql` -> `triggers.sql` -> `sample_data.sql` -> other members' files.
+
+> **Warning:** `schema.sql` starts with `DROP DATABASE IF EXISTS bookstore;`. Re-running it **deletes everything**, including the triggers and other members' tables and data. After any re-run, run all the other files again, in the order above.
 
 `test_triggers.sql` is only a manual test script for the triggers. It is not part of the setup.
 
@@ -77,7 +79,7 @@ Notes:
 ### 6. Rules for sample data
 
 - Use **`INSERT`**, never `UPDATE`, to set initial quantities. Triggers fire on updates, so an `UPDATE` would create unwanted publisher orders.
-- Use ISBNs that are exactly 13 digits.
+- Use ISBNs that are exactly 13 digits. The books in `sample_data.sql` use `97810000` + category digit (1 Science, 2 Art, 3 Religion, 4 History, 5 Geography) + `00` + book number 1 to 5 + `0`. Example: `9781000010010` is the first Science book. Use these ISBNs for carts and sales so they match real books.
 - Sales dates: use relative dates such as `NOW() - INTERVAL 10 DAY`, so the "last 3 months" report always has rows.
 
 ### 7. Quick test that the schema works

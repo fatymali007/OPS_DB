@@ -8,6 +8,9 @@ ORDER BY publisher_order.order_date;
 
 
 
+
+
+
 -- search queries:
 
 
@@ -75,6 +78,18 @@ LEFT JOIN Book_Author ON Book_Author.isbn = Book.isbn
 LEFT JOIN Author ON Author.author_id = Book_Author.author_id
 WHERE Publisher.name LIKE '%Nile%'
 GROUP BY Book.isbn, Publisher.name;
+
+
+
+
+
+
+-- Report d: how many times a specific book was reordered
+SELECT Book.isbn, Book.title, COUNT(Publisher_Order.order_id) AS times_ordered
+FROM Book
+LEFT JOIN Publisher_Order ON Publisher_Order.isbn = Book.isbn
+WHERE Book.isbn = '9781000010010'
+GROUP BY Book.isbn, Book.title;
 
 
 

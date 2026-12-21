@@ -94,5 +94,16 @@ GROUP BY Book.isbn, Book.title;
 
 
 
+-- Report a: total sales in a period (test: last 90 days)
+SELECT COALESCE(SUM(Sale_Item.quantity), 0) AS total_books_sold,
+       COALESCE(SUM(Sale_Item.quantity * Sale_Item.unit_price), 0) AS total_price
+FROM Sale
+JOIN Sale_Item ON Sale_Item.sale_id = Sale.sale_id
+WHERE Sale.sale_date >= CURDATE() - INTERVAL 90 DAY
+  AND Sale.sale_date < CURDATE() + INTERVAL 1 DAY;
 
+
+
+
+  
 

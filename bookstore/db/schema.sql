@@ -48,3 +48,19 @@ CREATE TABLE Publisher_Order (
 
     FOREIGN KEY (isbn) REFERENCES Book(isbn)
 );
+
+create table customer (
+  customer_id int auto_increment primary key,
+  username varchar(50) not null unique,
+  password varchar(255) not null,
+  first_name varchar(50) not null,
+  last_name varchar(50) not null,
+  email varchar(100) not null unique,
+  phone varchar(13) not null check (phone regexp '^[+]?[0-9]+$' and char_length(phone) >= 10),
+  shipping_address varchar(255) not null);
+  
+create table admin (
+  admin_id int auto_increment primary key,
+  username varchar(50) not null unique,
+  password varchar(255) not null);
+

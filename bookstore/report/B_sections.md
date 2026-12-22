@@ -2,25 +2,27 @@
 
 ## 1. Role and contributions
 
-Member B owns no tables. Every feature is a read-only query on the other members' data, plus the Confirm button on the pending orders screen.
+Member B owns no tables. Every feature is a read-only query on the other members' data, plus the Confirm button on the pending orders screen. B also wrote the sales sample data.
 
 | Deliverable | File | Status |
 |---|---|---|
 | Search for books (ISBN, title, category, author, publisher) | `search.php` | Done |
+| Report a: total sales between two dates | `admin/report_sales.php` | Done |
+| Report b: top 5 customers, last 3 months | `admin/report_top_customers.php` | Done |
+| Report c: top 3 selling books in a category | `admin/report_top_books.php` | Done |
 | Report d: times a book was reordered | `admin/report_book_orders.php` | Done |
 | Report e: pending publisher orders and Confirm button | `admin/pending_orders.php` | Done |
-| Report a: total sales between two dates | `admin/report_sales.php` | To add |
-| Report b: top 5 customers, last 3 months | `admin/report_top_customers.php` | To add |
-| Report c: top 3 selling books in a category | `admin/report_top_books.php` | To add |
-| Sales sample data | `db/sales_data.sql` | To add |
+| Sales sample data (sales part at the bottom of the shared file) | `db/sample_data.sql` | Done |
 | ERD diagram | `report/erd.png` | To add |
-| All queries, tested in phpMyAdmin first | `db/b_queries.sql` | In progress |
 
 ## 2. Implemented features
 
 - Search for a book by ISBN, title, category, author or publisher. Every result shows the book details and its availability.
-- Admin report: how many times a specific book was reordered from its publisher.
-- Admin report: all pending (unconfirmed) publisher orders, with a button to confirm each one.
+- Admin report a: total number of books sold and total price between a start date and an end date.
+- Admin report b: the top 5 customers by purchase amount in the last 3 months.
+- Admin report c: the top 3 selling books (by copies sold) in a chosen category.
+- Admin report d: how many times a specific book was reordered from its publisher.
+- Admin report e: all pending (unconfirmed) publisher orders, with a button to confirm each one.
 - Confirming an order adds the ordered quantity to the book's stock automatically, exactly once.
 
 ## 3. Logic of each screen
@@ -49,7 +51,61 @@ Member B owns no tables. Every feature is a read-only query on the other members
 
 **Tables read:** `Book`, `Publisher`, `Book_Author`, `Author`.
 
-### 3.2 Times a Book Was Reordered (`admin/report_book_orders.php`)
+### 3.2 Total Sales in a Period (`admin/report_sales.php`)
+
+**Who can use it:** admin only.
+
+**What the user does:** picks a start date and an end date and clicks Show.
+
+**What the page does:**
+1. The form is sent with the GET method, and the two date boxes keep the chosen dates after the click.
+2. If the end date is before the start date, the page shows a message and runs no query.
+3. Otherwise the query joins `Sale` (which holds the date) with `Sale_Item` (which holds the quantity and the unit price).
+4. The number of books sold is `SUM(quantity)`, and the total price is `SUM(quantity * unit_price)`. The unit price is the price stored at the time of purchase, so later price changes do not alter old sales.
+5. The filter is `sale_date >= start date` and `sale_date < end date + 1 day`, so every sale made during the end day is included.
+6. `COALESCE` turns an empty period into 0 instead of NULL.
+7. Both dates go through `?` placeholders.
+
+**What it shows:** one row with the total books sold and the total price (for an empty period, 0 and 0.00).
+
+**Tables read:** `Sale`, `Sale_Item`.
+
+### 3.3 Top 5 Customers, Last 3 Months (`admin/report_top_customers.php`)
+
+**Who can use it:** admin only.
+
+**What the user does:** opens the page. There is no input.
+
+**What the page does:**
+1. The query joins `customer`, `Sale` and `Sale_Item`.
+2. It keeps only sales from the last 3 months: `sale_date >= CURDATE() - INTERVAL 3 MONTH`.
+3. `GROUP BY` customer collapses each customer's sales into one row, and `SUM(quantity * unit_price)` gives the total purchase amount.
+4. The rows are sorted by that total in descending order, and `LIMIT 5` keeps the top five.
+5. The rank (1 to 5) is a counter in the page and is not stored in the database.
+
+**What it shows:** a table with rank, customer ID, full name and total purchases, or "No sales in the last 3 months." when there are none.
+
+**Tables read:** `customer`, `Sale`, `Sale_Item`.
+
+### 3.4 Top 3 Selling Books in a Category (`admin/report_top_books.php`)
+
+**Who can use it:** admin only.
+
+**What the user does:** chooses a category from a dropdown (Science, Art, Religion, History, Geography) and clicks Show.
+
+**What the page does:**
+1. The form is sent with the GET method, and the dropdown keeps the chosen category.
+2. The query joins `Book` with `Sale_Item` on the ISBN and keeps only books of the chosen category: `Book.category = ?`.
+3. `SUM(quantity)` per book gives the number of copies sold, and `GROUP BY` book collapses all its sale rows.
+4. The rows are sorted by copies sold in descending order, then by title so that books with the same count always appear in the same order. `LIMIT 3` keeps the top three.
+5. Books that never sold are not listed, so a category may show fewer than three rows.
+6. The category goes through a `?` placeholder. The rank is a counter in the page.
+
+**What it shows:** a table with rank, ISBN, title and copies sold, or "No sales found for this category."
+
+**Tables read:** `Book`, `Sale_Item`.
+
+### 3.5 Times a Book Was Reordered (`admin/report_book_orders.php`)
 
 **Who can use it:** admin only.
 
@@ -65,7 +121,7 @@ Member B owns no tables. Every feature is a read-only query on the other members
 
 **Tables read:** `Book`, `Publisher_Order`.
 
-### 3.3 Pending Publisher Orders (`admin/pending_orders.php`)
+### 3.6 Pending Publisher Orders (`admin/pending_orders.php`)
 
 **Who can use it:** admin only.
 
@@ -83,21 +139,15 @@ Member B owns no tables. Every feature is a read-only query on the other members
 
 **Tables read:** `Publisher_Order`, `Book`. **Table changed (through the form):** `Publisher_Order`; the trigger then updates `Book`.
 
-### 3.4 Total Sales in a Period (`admin/report_sales.php`)
-
-To be added when the Sale tables are available.
-
-### 3.5 Top 5 Customers, Last 3 Months (`admin/report_top_customers.php`)
-
-To be added when the Sale and Customer tables are available.
-
-### 3.6 Top 3 Selling Books in a Category (`admin/report_top_books.php`)
-
-To be added when the Sale tables are available.
-
 ## 4. Sample data
 
-- `db/sales_data.sql` (to be added): sales rows with relative dates (`NOW() - INTERVAL x DAY`), so the last-3-months report always returns rows.
+The sales part at the bottom of `db/sample_data.sql` (written by B) fills the `Sale` and `Sale_Item` tables so that every report can be demonstrated:
+
+- 30 sales for customers 1 to 10, with 43 sale items across all five categories.
+- Dates are relative (`NOW() - INTERVAL x DAY`). Sales 1 to 21 fall within the last 90 days, and sales 22 to 30 are older, so the last-3-months report always has rows and also shows that older sales are excluded.
+- `unit_price` is copied from `Book.price`, so prices match the book data.
+- The file only inserts rows. It does not change `Book.quantity`, so stock levels and triggers are not affected.
+- Import order: `schema.sql`, `triggers.sql`, then `sample_data.sql`. The sales part comes after the customers and books it refers to.
 
 ## 5. ERD
 

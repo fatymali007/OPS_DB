@@ -16,7 +16,7 @@ if (!isset($rel_path)) {
     <?php if(isset($_SESSION['role'])&&$_SESSION['role']=='customer') { ?>
         <a href="<?= $rel_path?>customer/cart.php">Cart</a>
         <a href="<?= $rel_path?>past_orders.php">Past orders</a>
-        <a href="<?= $rel_path?>profile.php">My profile</a>
+        <a href="<?= $rel_path?>profile.php">Edit profile</a>
     <?php } ?>
 
     <?php if(isset($_SESSION['role'])&&$_SESSION['role']=='admin'){?>

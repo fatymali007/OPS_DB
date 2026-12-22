@@ -13,18 +13,18 @@ if (isset($_POST['GO'])) {
 
     if ($username != ''&& $pwd!= '' && $first != '' && $last!= '' &&$email !='' && $phone!= ''&& $address!= ''){
         if (!preg_match('/^[0-9]{10,12}$/', $phone)) {
-        echo "<script>alert('PHONE MUST BE DIGITS ONLY, LIKE 0123456789');</script>";
+        echo "<script>alert('PHONE MUST BE DIGITS ONLY LIKE 0123456789');</script>";
         }
         else{
-        $query=mysqli_query($conn,"SELECT username FROM Customer WHERE username='$username' OR email='$email' UNION SELECT username FROM Admin WHERE username='$username'");
+        $query=mysqli_query($conn,"SELECT username FROM customer WHERE username='$username' OR email='$email' UNION SELECT username FROM admin WHERE username='$username'");
         if (!$query) {
             die(mysqli_error($conn));
             }
         $tuple = mysqli_fetch_assoc($query);
         if ($tuple){
-            echo "<script>alert('USER NAME OR EMAIL ALREADY USED');</script>";}
+            echo "<script>alert('USERNAME OR EMAIL ALREADY USED');</script>";}
         else{
-            mysqli_query($conn, "INSERT INTO Customer (username, password, first_name, last_name, email, phone, shipping_address) VALUES ('$username', '$pwd', '$first', '$last', '$email', '$phone', '$address')");
+            mysqli_query($conn, "INSERT INTO customer (username, password, first_name, last_name, email, phone, shipping_address) VALUES ('$username', '$pwd', '$first', '$last', '$email', '$phone', '$address')");
             header("Location: login.php");
             exit;
         }        

@@ -146,3 +146,25 @@ INSERT INTO Publisher_Order (order_id, isbn, quantity, order_date, status) VALUE
 -- SELECT COUNT(*) FROM Publisher_Order;  -- 8
 -- SELECT category, COUNT(*) FROM Book GROUP BY category;   -- 5 each
 -- SELECT * FROM Publisher_Order WHERE status = 'Pending';  -- order_ids 6, 7, 8
+
+INSERT INTO Admin (username, password) VALUES
+('admin',  'admin111'),
+('admin2', 'admin222'),
+('admin3', 'admin333'),
+('admin4', 'admin444');
+
+INSERT INTO Customer (username, password, first_name, last_name, email, phone, shipping_address) VALUES
+('sara','sara1234','Sara','Ali','sara@mail.com','01028473915','Alexandria'),
+('omar','omar5678','Omar','Hassan','omar@mail.com','01159306284','Alexandria'),
+('mona','mona2468','Mona','Adel','mona@mail.com','01274619053','Alexandria'),
+('youssef','joe13579','Youssef','Samir','youssef@mail.com','01537820461','Alexandria'),
+('nour','nour2026','Nour','Khaled','nour@mail.com','01093157628','Alexandria'),
+('karim','karim321','Karim','Fathy','karim@mail.com','01146092837','Alexandria'),
+('ahmed','ahmed987','Ahmed','Mostafa','ahmed@mail.com','01285730196','Cairo'),
+('salma','salma456','Salma','Ibrahim','salma@mail.com','01062948370','Giza'),
+('hassan','hassan741','Hassan','Mahmoud','hassan@mail.com','01513486729','Mansoura'),
+('farida','farida852','Farida','Nabil','farida@mail.com','01207815643','Tanta'),
+('tarek','tarek963','Tarek','Sayed','tarek@mail.com','01175264908','Port Said'),
+('heba','heba1122','Heba','Gamal','heba@mail.com','01039571286','Ismailia'),
+('mahmoud','mahmoud55','Mahmoud','Reda','mahmoud@mail.com','01248063517','Assiut'),
+('yasmin','yasmin777','Yasmin','Fouad','yasmin@mail.com','01582639074','Aswan');

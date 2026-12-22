@@ -94,7 +94,7 @@ GROUP BY Book.isbn, Book.title;
 
 
 
--- Report a: total sales in a period (test: last 90 days)
+-- Report a: total sales in a period 
 SELECT COALESCE(SUM(Sale_Item.quantity), 0) AS total_books_sold,
        COALESCE(SUM(Sale_Item.quantity * Sale_Item.unit_price), 0) AS total_price
 FROM Sale
@@ -115,4 +115,16 @@ WHERE Sale.sale_date >= NOW() - INTERVAL 3 MONTH
 GROUP BY customer.customer_id, customer.first_name, customer.last_name
 ORDER BY total_purchases DESC
 LIMIT 5;
+
+
+
+
+-- Report c: top 3 selling books in a category 
+SELECT Book.isbn, Book.title, SUM(Sale_Item.quantity) AS copies_sold
+FROM Book
+JOIN Sale_Item ON Sale_Item.isbn = Book.isbn
+WHERE Book.category = 'Science'
+GROUP BY Book.isbn, Book.title
+ORDER BY copies_sold DESC, Book.title
+LIMIT 3;
 

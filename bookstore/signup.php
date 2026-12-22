@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'SQLconn.php';
+include 'includes/db.php';
 
 if (isset($_POST['GO'])) {
     $username = mysqli_real_escape_string($conn, $_POST['username']);

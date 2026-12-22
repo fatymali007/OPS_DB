@@ -105,5 +105,14 @@ WHERE Sale.sale_date >= CURDATE() - INTERVAL 90 DAY
 
 
 
-  
+  -- Report b: top 5 customers in the last 3 months
+SELECT customer.customer_id, customer.first_name, customer.last_name,
+       SUM(Sale_Item.quantity * Sale_Item.unit_price) AS total_purchases
+FROM customer
+JOIN Sale ON Sale.customer_id = customer.customer_id
+JOIN Sale_Item ON Sale_Item.sale_id = Sale.sale_id
+WHERE Sale.sale_date >= NOW() - INTERVAL 3 MONTH
+GROUP BY customer.customer_id, customer.first_name, customer.last_name
+ORDER BY total_purchases DESC
+LIMIT 5;
 

@@ -30,7 +30,7 @@ while ($order=mysqli_fetch_assoc($query)) {
 <?php
     while ($item = mysqli_fetch_assoc($items)) {
         $total+= $item['unit_price']*$item['quantity'];
-        $book_title=htmlspecialchars($item['title'])
+        $book_title=htmlspecialchars($item['title']);
         echo"<tr><td>{$item['isbn']}</td><td>$book_title</td><td>{$item['quantity']}</td><td>{$item['unit_price']}</td></tr>";
     }
 ?>

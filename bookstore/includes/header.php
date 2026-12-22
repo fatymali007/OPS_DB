@@ -6,18 +6,18 @@ if (!isset($rel_path)) {
 <html>
 <head>
     <title>Bookstore</title>
-    <link rel="pg_style" href="<?= $rel_path ?>style.css">
+    <link rel="stylesheet" href="<?= $rel_path ?>style.css">
 </head>
 <body>
 <nav>
     <a href="<?= $rel_path ?>index.php">Home</a>
     <a href="<?= $rel_path ?>search.php">Search</a>
 
-    <?php if(isset($_SESSION['role'])&&$_SESSION['role']=='customer'){?>
+    <?php if(isset($_SESSION['role'])&&$_SESSION['role']=='customer') { ?>
         <a href="<?= $rel_path?>customer/cart.php">Cart</a>
         <a href="<?= $rel_path?>past_orders.php">Past orders</a>
         <a href="<?= $rel_path?>profile.php">My profile</a>
-    <?php}?>
+    <?php } ?>
 
     <?php if(isset($_SESSION['role'])&&$_SESSION['role']=='admin'){?>
         <a href="<?= $rel_path ?>admin/add_book.php">Add book</a>
@@ -29,8 +29,8 @@ if (!isset($rel_path)) {
     <?php if(isset($_SESSION['role'])){?>
         <a href="<?= $rel_path ?>logout.php">Log out</a>
     <?php }
-        else{?>
+        else{ ?>
         <a href="<?= $rel_path ?>login.php">Log in</a>
         <a href="<?= $rel_path ?>signup.php">Sign up</a>
-    <?php}?>
+    <?php } ?>
 </nav>

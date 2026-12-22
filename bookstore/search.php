@@ -1,18 +1,11 @@
-<!--  da el access check : user aw admin y2dro yst3mlo el search page 3ady   -->
-<?php
-session_start();
-if (!isset($_SESSION['role'])) {
-    header("Location: login.php");
-    exit;
-}
-?>
 
 <?php
-// Temporary connection - later replace with: require 'includes/db.php';
-$conn = mysqli_connect("localhost", "root", "", "bookstore");
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
+//  da el access check : user aw admin y2dro yst3mlo el search page 3ady   
+$rel_path = '';
+require 'includes/auth.php';
+logged_in($rel_path);
+require 'includes/db.php';
+include 'includes/header.php';
 
 $result = null;
 

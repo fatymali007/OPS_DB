@@ -1,18 +1,10 @@
-<!--  da el access check : admin bs y2dr yst3ml el report_top_books page -->
 <?php
-session_start();
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header("Location: ../login.php");
-    exit;
-}
-?>
-
-<?php
-// Temporary connection - later replace with: require '../includes/db.php';
-$conn = mysqli_connect("localhost", "root", "", "bookstore");
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
+// da el access check : admin bs y2dr yst3ml el report_top_books page 
+$rel_path = '../';
+require '../includes/auth.php';
+auth_role('admin', $rel_path);
+require '../includes/db.php';
+include '../includes/header.php';
 
 $categories = ['Science', 'Art', 'Religion', 'History', 'Geography'];
 $category = $_GET['category'] ?? '';

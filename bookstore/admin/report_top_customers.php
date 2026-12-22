@@ -1,18 +1,10 @@
-<!--  da el access check : admin bs y2dr yst3ml el report_top_customers page -->
 <?php
-session_start();
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header("Location: ../login.php");
-    exit;
-}
-?>
-
-<?php
-// Temporary connection - later replace with: require '../includes/db.php';
-$conn = mysqli_connect("localhost", "root", "", "bookstore");
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
+// da el access check : admin bs y2dr yst3ml el report_top_customers page 
+$rel_path = '../';
+require '../includes/auth.php';
+auth_role('admin', $rel_path);
+require '../includes/db.php';
+include '../includes/header.php';
 
 // el sql de hena msh mestnya input , de bt3ml run automatic w tegeb el top 5 customer(aktr nas df3t) f akher 3 months mn enhrda
 $sql = "SELECT customer.customer_id, customer.first_name, customer.last_name,

@@ -86,3 +86,22 @@ CREATE TABLE Sale_Item (
     FOREIGN KEY (isbn)    REFERENCES Book(isbn)
 );
 
+
+
+CREATE TABLE Cart (
+    cart_id     INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL UNIQUE,
+    created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (customer_id) REFERENCES customer(customer_id) ON DELETE CASCADE
+);
+
+CREATE TABLE Cart_Item (
+    cart_id  INT NOT NULL,
+    isbn     VARCHAR(13) NOT NULL,
+    quantity INT NOT NULL DEFAULT 1 CHECK (quantity > 0),
+
+    PRIMARY KEY (cart_id, isbn),
+    FOREIGN KEY (cart_id) REFERENCES Cart(cart_id) ON DELETE CASCADE,
+    FOREIGN KEY (isbn)    REFERENCES Book(isbn)
+);

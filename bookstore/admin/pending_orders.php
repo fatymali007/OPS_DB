@@ -1,19 +1,10 @@
-<!--  da el access check : admin bs y2dr yst3ml el pending_orders page -->
 <?php
-session_start();
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header("Location: ../login.php");
-    exit;
-}
-?>
-
-
-<?php
-// Temporary connection - later replace with: require '../includes/db.php';
-$conn = mysqli_connect("localhost", "root", "", "bookstore");
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
+// da el access check : admin bs y2dr yst3ml el pending_orders page 
+$rel_path = '../';
+require '../includes/auth.php';
+auth_role('admin', $rel_path);
+require '../includes/db.php';
+include '../includes/header.php';
 
 // Confirm button: runs when the form is submitted
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['order_id'])) {

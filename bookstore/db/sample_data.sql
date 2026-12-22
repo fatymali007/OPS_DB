@@ -147,13 +147,13 @@ INSERT INTO Publisher_Order (order_id, isbn, quantity, order_date, status) VALUE
 -- SELECT category, COUNT(*) FROM Book GROUP BY category;   -- 5 each
 -- SELECT * FROM Publisher_Order WHERE status = 'Pending';  -- order_ids 6, 7, 8
 
-INSERT INTO Admin (username, password) VALUES
+INSERT INTO admin (username, password) VALUES
 ('admin',  'admin111'),
 ('admin2', 'admin222'),
 ('admin3', 'admin333'),
 ('admin4', 'admin444');
 
-INSERT INTO Customer (username, password, first_name, last_name, email, phone, shipping_address) VALUES
+INSERT INTO customer (username, password, first_name, last_name, email, phone, shipping_address) VALUES
 ('sara','sara1234','Sara','Ali','sara@mail.com','01028473915','Alexandria'),
 ('omar','omar5678','Omar','Hassan','omar@mail.com','01159306284','Alexandria'),
 ('mona','mona2468','Mona','Adel','mona@mail.com','01274619053','Alexandria'),

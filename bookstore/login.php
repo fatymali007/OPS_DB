@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-include 'SQLconn.php';
+include 'includes/db.php';
 
 if (isset($_POST['GO'])) {
     $name=mysqli_real_escape_string($conn,$_POST['name']);
@@ -32,10 +32,10 @@ if (isset($_POST['GO'])) {
             exit;
             }
             else {
-                echo "<script>alert('INCORRECT EMAIL OR PASSWORD!!!');</script>";
+                echo "<script>alert('INCORRECT USERNAME OR PASSWORD!!!');</script>";
             }
         } else {
-            echo "<script>alert('EMAIL DOES NOT EXIST!!!');</script>";
+            echo "<script>alert('USERNAME DOES NOT EXIST!!!');</script>";
         }
     }
     else {

@@ -1,3 +1,12 @@
+<!--  da el access check : admin bs y2dr yst3ml el report_book_orders page -->
+<?php
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+    header("Location: ../login.php");
+    exit;
+}
+?>
+
 <?php
 // Temporary connection - later replace with: require '../includes/db.php';
 $conn = mysqli_connect("localhost", "root", "", "bookstore");

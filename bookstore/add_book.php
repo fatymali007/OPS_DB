@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $quantity     = trim($_POST['quantity'] ?? '');
     $threshold    = trim($_POST['threshold'] ?? '');
 
-    // ----- Check every field. Each problem is added to the $errors list -----
+    //Check every field. Each problem is added to the $errors list:
 
     // ISBN: exactly 13 digits
     if (!preg_match('/^[0-9]{13}$/', $isbn)) {
@@ -114,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
-    // ----- Save everything in ONE transaction -----
+    // Save everything in ONE transaction:
     if (count($errors) == 0) {
         try {
             mysqli_begin_transaction($conn);

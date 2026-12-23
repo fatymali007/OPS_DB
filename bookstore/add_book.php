@@ -1,5 +1,11 @@
 <?php
 
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+    header('Location: login.php');   // not an admin: go to the login page
+    exit;                            // stop here, so nothing below runs
+}
+
 require_once __DIR__ . '/includes/db.php';   // db.php gives us $conn, the connection to the database
 
 // If the database reports an error, stop and let us catch it (used in the "try" below)

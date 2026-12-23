@@ -1,6 +1,10 @@
 <?php
-// edit_book.php - admin page: find a book by ISBN, then change it or record copies sold (Member A)
-// TODO: when Member C's login is ready, let only admins open this page.
+
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+    header('Location: login.php');
+    exit;
+}
 
 require_once __DIR__ . '/includes/db.php';   // gives us $conn, the connection to the database
 

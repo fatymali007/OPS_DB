@@ -2,11 +2,11 @@
 
 session_start();
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header('Location: login.php');   // not an admin: go to the login page
+    header('Location: ../login.php');   // not an admin: go to the login page
     exit;                            // stop here, so nothing below runs
 }
 
-require_once __DIR__ . '/includes/db.php';   // db.php gives us $conn, the connection to the database
+require_once __DIR__ . '/../includes/db.php';   // db.php gives us $conn, the connection to the database
 
 // If the database reports an error, stop and let us catch it (used in the "try" below)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -177,13 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Add New Book</title>
-</head>
-<body>
+<?php $rel_path = '../'; include '../includes/header.php'; ?>
 <h1>Add New Book</h1>
 
 <?php if ($success != ''): ?>

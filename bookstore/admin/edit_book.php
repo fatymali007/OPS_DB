@@ -2,11 +2,10 @@
 
 session_start();
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header('Location: login.php');
+    header('Location: ../login.php');          
     exit;
 }
-
-require_once __DIR__ . '/includes/db.php';   // gives us $conn, the connection to the database
+require_once __DIR__ . '/../includes/db.php';   
 
 // If the database reports an error, stop and let us catch it (used in the "try" blocks below)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -250,13 +249,7 @@ if ($book_found) {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Edit Book</title>
-</head>
-<body>
+<?php $rel_path = '../'; include '../includes/header.php'; ?>
 <h1>Edit Book</h1>
 
 <?php if ($success != ''): ?>

@@ -64,3 +64,44 @@ create table admin (
   username varchar(50) not null unique,
   password varchar(255) not null);
 
+
+
+
+CREATE TABLE Sale (
+    sale_id     INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    sale_date   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
+);
+
+CREATE TABLE Sale_Item (
+    sale_id    INT NOT NULL,
+    isbn       VARCHAR(13) NOT NULL,
+    quantity   INT NOT NULL CHECK (quantity > 0),
+    unit_price DECIMAL(6,2) NOT NULL CHECK (unit_price > 0),
+
+    PRIMARY KEY (sale_id, isbn),
+    FOREIGN KEY (sale_id) REFERENCES Sale(sale_id) ON DELETE CASCADE,
+    FOREIGN KEY (isbn)    REFERENCES Book(isbn)
+);
+
+
+
+CREATE TABLE Cart (
+    cart_id     INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL UNIQUE,
+    created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (customer_id) REFERENCES customer(customer_id) ON DELETE CASCADE
+);
+
+CREATE TABLE Cart_Item (
+    cart_id  INT NOT NULL,
+    isbn     VARCHAR(13) NOT NULL,
+    quantity INT NOT NULL DEFAULT 1 CHECK (quantity > 0),
+
+    PRIMARY KEY (cart_id, isbn),
+    FOREIGN KEY (cart_id) REFERENCES Cart(cart_id) ON DELETE CASCADE,
+    FOREIGN KEY (isbn)    REFERENCES Book(isbn)
+);

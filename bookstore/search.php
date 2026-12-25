@@ -88,6 +88,10 @@ if (isset($_GET['value'])) {
                 <th>Category</th>
                 <th>Quantity</th>
                 <th>Availability</th>
+
+                <?php if ($_SESSION['role'] === 'customer') { ?>
+                    <th>Action</th>  <!--Both Admin and Customer can search, but only customers should be able to add books to their carts-->
+                <?php } ?>
             </tr>
             <?php while ($row = mysqli_fetch_assoc($result)) { ?>
                 <tr>
@@ -100,6 +104,20 @@ if (isset($_GET['value'])) {
                     <td><?= htmlspecialchars($row['category']) ?></td>
                     <td><?= htmlspecialchars($row['quantity']) ?></td>
                     <td><?= htmlspecialchars($row['availability']) ?></td>
+
+                    <?php if ($_SESSION['role'] === 'customer') { ?>
+                        <td>
+                            <form method="post" action="customer/add_to_cart.php">
+                                <input type="hidden" name="isbn"
+                                       value="<?= htmlspecialchars($row['isbn']) ?>">
+
+                                <input type="number" name="quantity"
+                                       value="1" min="1" required>
+
+                                <button type="submit">Add to Cart</button>
+                            </form>
+                        </td>
+                    <?php } ?>
                 </tr>
             <?php } ?>
         </table>

@@ -104,3 +104,87 @@ VALUES ('abc', 'Test', 2020, 100, 'Art', 1);               -- bad ISBN
 - Fixed replenishment quantity is currently **50**.
 - Threshold rule is currently "was at or above the threshold, now below it". Check with the TA if the exact wording of the brief matters here.
 - Real submission deadline: confirm with the TA.
+
+---
+
+## Database notes and implementation (Member D)
+
+### 9. Tables used by Member D
+
+Member D implemented the Shopping Cart and Checkout functionality using the following database tables:
+
+| **Table** | **Purpose** |
+|---|---|
+| `Cart` | Stores each customer's shopping cart. Each customer can have at most one cart. |
+| `Cart_Item` | Stores the books and quantities currently in each cart. |
+| `Sale` | Stores completed customer purchases. |
+| `Sale_Item` | Stores the books included in each sale, their purchased quantities, and their purchase-time prices. |
+
+These tables are defined in `schema.sql`.
+
+### 10. PHP files implemented by Member D
+
+| **File** | **Responsibility** |
+|---|---|
+| `customer/add_to_cart.php` | Adds a selected book to the customer's cart. If the book already exists, its quantity is increased. |
+| `customer/cart.php` | Displays cart items, book information, quantities, subtotals, and the grand total. |
+| `customer/remove_from_cart.php` | Removes a selected book from the customer's cart. |
+| `customer/checkout.php` | Validates checkout information, checks stock, creates sales records, deducts inventory, and clears the cart after a successful purchase. |
+| `search.php` | Integrates an Add to Cart form into the search results for logged-in customers. |
+
+### 11. Shopping Cart Operations
+
+- Customers can add books directly from the search results.
+- If a book is already in the cart, adding it again increases its existing quantity.
+- The cart displays each book's title, current price, quantity, and subtotal.
+- Customers can remove individual books from their carts.
+- Each customer's cart is associated with their account through `customer_id`.
+
+### 12. Checkout Rules
+
+Before completing a purchase, the system:
+
+1. Validates the card number. It must contain exactly 16 digits, either continuously or separated into four groups using hyphens.
+2. Validates the card expiry date and rejects expired cards.
+3. Checks whether sufficient stock is available for every selected book.
+4. Creates one record in `Sale` for the purchase.
+5. Creates a separate `Sale_Item` record for each purchased book.
+6. Stores the purchase-time price in `Sale_Item.unit_price`.
+7. Deducts the purchased quantities from `Book.quantity`.
+8. Clears the customer's cart items after successful checkout.
+
+The payment process is simulated for the project. No real payment gateway is connected, and card details are not stored in the database.
+
+### 13. Transaction Management
+
+Checkout operations are executed inside a MySQL transaction.
+
+- `START TRANSACTION` begins the purchase process.
+- Stock is checked and relevant records are created.
+- `COMMIT` saves all changes if the purchase succeeds.
+- `ROLLBACK` cancels the database changes if an error occurs.
+
+This prevents partial purchases and helps maintain database consistency.
+
+### 14. Integration with Member A's Triggers
+
+Member D's checkout implementation follows the inventory rules defined by Member A.
+
+- Checkout updates `Book.quantity` to deduct purchased stock.
+- The negative-stock trigger prevents inventory from becoming negative.
+- The automatic replenishment trigger creates a pending publisher order when stock crosses below its threshold.
+- Member D does not manually create publisher orders; the database handles this automatically.
+
+### 15. Testing Performed by Member D
+
+| **Test** | **Expected Result** | **Result** |
+|---|---|---|
+| Add a book to cart | Book appears in cart | Passed |
+| Add the same book again | Existing quantity increases | Passed |
+| Invalid card number | Checkout is rejected | Passed |
+| Expired card | Checkout is rejected | Passed |
+| Insufficient stock | Purchase is rejected | Passed |
+| Successful checkout | Sale and Sale_Item records are created | Passed |
+| Successful checkout | Book stock decreases | Passed |
+| Successful checkout | Cart items are cleared | Passed |
+| Stock crosses threshold | Pending publisher order is created automatically | Passed |

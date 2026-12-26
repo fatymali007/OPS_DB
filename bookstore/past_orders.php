@@ -4,7 +4,7 @@ include 'includes/db.php';
 auth_role('customer');
 $id = (int) $_SESSION['user_id'];
 
-$query=mysqli_query($conn,"SELECT * FROM sale WHERE customer_id=$id ORDER BY sale_date DESC");
+$query=mysqli_query($conn,"SELECT * FROM Sale WHERE customer_id=$id ORDER BY sale_date DESC");
 if (!$query) {
     die(mysqli_error($conn));}
 
@@ -18,7 +18,7 @@ if (mysqli_num_rows($query) == 0) {
 
 while ($order=mysqli_fetch_assoc($query)) {
     $sale_id=$order['sale_id'];
-    $items=mysqli_query($conn,"SELECT * FROM sale_item JOIN book ON sale_item.isbn = book.isbn WHERE sale_id=$sale_id");
+    $items=mysqli_query($conn,"SELECT Sale_Item.isbn, title, Sale_Item.quantity, unit_price FROM Sale_Item JOIN Book ON Sale_Item.isbn = Book.isbn WHERE sale_id=$sale_id");
     if (!$items) {
         die(mysqli_error($conn));
     }

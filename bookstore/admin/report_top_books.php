@@ -6,11 +6,17 @@ auth_role('admin', $rel_path);
 require '../includes/db.php';
 include '../includes/header.php';
 
+// de akenaha filter w 3la hasab el category el tkhtarha htbdl el ? sign f el WHERE gowa el sql
 $categories = ['Science', 'Art', 'Religion', 'History', 'Geography'];
 $category = $_GET['category'] ?? '';
 $result = null;
 
-// el sql de btakhdo category as input w troh tgeb el top 3 books(aktr 3 books etba3t) fe el category de 
+// el sql de btakhod category as input w troh tgeb el top 3 books(aktr 3 books etba3t) fe el category de 
+// book feha kol el kotb , w sale_item feha el quantity el etba3t , f hn3mlhom join
+// WHERE htseb bs el category el ekhtrto mn el dropdown menu
+// GROUP BY htkhly kol ketab fe row lwahdo, w hykon fe column esmo copies_sold btgeb el total copies etba3t mn el ktab da
+// ORDER BY de htgeb aktr kotob etba3t f awl , w LIMIT htkhtar tbyn awl 3 kotob bs
+
 if ($category != '') {
     $sql = "SELECT Book.isbn, Book.title, SUM(Sale_Item.quantity) AS copies_sold
             FROM Book
@@ -45,7 +51,7 @@ if ($category != '') {
 
 
 
-<!-- da el table el hahot fe el output el hyrg3ly mn el query-->
+<!-- da el table el hahot fe el output el hyrg3ly mn el query, w hahot fe rank counter byzed b 1 m3 kol row-->
 
 <?php if ($result !== null) { ?>
     <?php if (mysqli_num_rows($result) == 0) { ?>

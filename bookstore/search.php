@@ -11,7 +11,7 @@ $result = null;
 
 
 // hena da el filter el 3la hasab el h3ml search b eih mn khamsa (ISBN,title,category,publisher,author) -> connected 3la el sql
-if (isset($_GET['value'])) {
+if (isset($_GET['value'])) { // de m3naha enha hyt3mlaha run awl mdos search button
     $type  = $_GET['type'];
     $value = $_GET['value'];
 
@@ -33,10 +33,11 @@ if (isset($_GET['value'])) {
         $value = "%" . $value . "%";
     }
 
-    //hena el sql bt3na
 
+    //hena el sql bt3na
+    // lw fe book 3ndo two authors hytba3 mrten b3d el join , GROUP_CONCAT htktb both names f one cell
     $sql = "SELECT Book.isbn, Book.title,
-                   GROUP_CONCAT(Author.name SEPARATOR ', ') AS authors,
+                   GROUP_CONCAT(Author.name SEPARATOR ', ') AS authors,    
                    Publisher.name AS publisher,
                    Book.publication_year, Book.price, Book.category, Book.quantity,
                    CASE WHEN Book.quantity > 0 THEN 'In stock' ELSE 'Out of stock' END AS availability
